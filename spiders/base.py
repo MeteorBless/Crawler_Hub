@@ -10,9 +10,15 @@ import time
 import logging
 import requests
 from abc import ABC, abstractmethod
+
+import urllib3
+
 from db_manager import DBManager
 from utils import get_random_header, clean_text, sha1
 import config
+
+# 禁用因为 verify=False 而产生的安全警告日志 --->
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # 配置日志输出格式
 logging.basicConfig(
@@ -41,7 +47,8 @@ class BaseSpider(ABC):
                 response = self.session.get(
                     url,
                     headers=get_random_header(),
-                    timeout=config.REQUEST_TIMEOUT
+                    timeout=config.REQUEST_TIMEOUT,
+                    verify=False  # <--- 必须要有这句，用来忽略新华网不合规的 SSL 证书
                 )
                 response.raise_for_status()
 

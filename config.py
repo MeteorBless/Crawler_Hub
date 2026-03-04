@@ -28,7 +28,13 @@ USER_AGENTS = [
 # 键名对应 spiders/ 下各爬虫类定义的 name 属性
 # ==========================================
 SPIDER_SETTINGS = {
-    "gmw": True,        # 光明网
+    "gmw": False,        # 光明网
     "people": False,     # 人民网
-    "chinanews": True,  # 中新网
+    "chinanews": False,  # 中新网
+    "xinhua": False,     # 新华网-习近平报道 附url
+    "xinhua_zt": False,  # 新华网专题报道 树立和践行正确政绩观专题
+    "qiushi_security": False,  # 求是网 搜索关键词为“安全”
+    "dangjian_theory": False,  # 党建网爬虫
+    "people_scitech": True,  # 人民网-科技频道
+
 }

@@ -6,15 +6,25 @@
 3. 依次执行爬取任务。
 """
 import config
-from spiders.gm_spider import GuangmingSpider
-from spiders.rm_spider import RenminSpider
 from spiders.chinanews_spider import ChinaNewsSpider
+from spiders.dangjian_spider import DangjianTheorySpider
+from spiders.gm_spider import GuangmingSpider
+from spiders.people_scitech_spider import PeopleSciTechSpider
+from spiders.rm_spider import RenminSpider
+from spiders.xinhua_spider import XinhuaSpider
+from spiders.xinhua_zt_spider import XinhuaZtSpider
+from spiders.qiushi_theory_spider import QiushiTheorySpider
 
 # 爬虫映射表：配置文件中的键名 -> 对应的爬虫类
 SPIDER_MAPPING = {
-    "gmw": GuangmingSpider,
-    "people": RenminSpider,
-    "chinanews": ChinaNewsSpider
+    "gmw": GuangmingSpider,     # 光明网
+    "people": RenminSpider,     # 人民网
+    "chinanews": ChinaNewsSpider,   # 中新网
+    "xinhua": XinhuaSpider,      # 新华网总书记专题
+    "xinhua_zt": XinhuaZtSpider,  # 新华网专题爬虫
+    "qiushi_security": QiushiTheorySpider,  # 求是网国家安全主题
+    "dangjian_theory": DangjianTheorySpider,  # 党建网
+    "people_scitech": PeopleSciTechSpider # 人民网科技
 }
 
 
